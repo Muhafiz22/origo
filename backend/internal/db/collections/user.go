@@ -1,25 +1,37 @@
 package collections
 
 import (
+	"fmt"
+
 	"github.com/pocketbase/pocketbase/core"
 )
 
-func CreateUserCollection(app core.App) *core.Collection {
-	collection := core.NewAuthCollection("users")
+func ConfigureUserCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("users")
+	if err != nil {
+		return fmt.Errorf("find users collection: %w", err)
+	}
 
 	collection.ListRule = nil
 	collection.ViewRule = nil
 	collection.CreateRule = nil
 	collection.UpdateRule = nil
 	collection.DeleteRule = nil
+	collection.AuthRule = nil
+	collection.ManageRule = nil
 
-	collection.Fields.Add(
-		&core.TextField{
-			Name:     "username",
-			Required: true,
-			Max:      100,
-		},
-	)
+	if collection.Fields.GetByName("bio") == nil {
+		collection.Fields.Add(
+			&core.TextField{
+				Name: "bio",
+				Max:  100,
+			},
+		)
+	}
 
-	return collection
+	if err := app.Save(collection); err != nil {
+		return fmt.Errorf("configure users collection: %w", err)
+	}
+
+	return nil
 }

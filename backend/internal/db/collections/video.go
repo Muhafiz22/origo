@@ -36,6 +36,7 @@ func CreateVideoCollection(app core.App) *core.Collection {
 
 		&core.FileField{
 			Name:      "video",
+			Protected: true,
 			Required:  true,
 			MaxSelect: 1,
 			MaxSize:   100 * 1024 * 1024,

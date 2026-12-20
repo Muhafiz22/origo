@@ -4,7 +4,6 @@ import (
 	"backend/internal/db/collections"
 	"fmt"
 
-	"github.com/pocketbase/pocketbase/apis"
 	"github.com/pocketbase/pocketbase/core"
 	m "github.com/pocketbase/pocketbase/migrations"
 )
@@ -14,25 +13,11 @@ func init() {
 		func(app core.App) error {
 			fmt.Println("Starting db migrations")
 
-			users, err := app.FindCollectionByNameOrId("users")
-			if err != nil {
-				return apis.NewInternalServerError(
-					"failed to get users collection", err)
-			}
-
-			users.Fields.Add(
-				&core.TextField{
-					Name: "bio",
-					Max:  100,
-				},
-			)
-
-			if err := app.Save(users); err != nil {
-				return apis.NewInternalServerError("failed to save 'bio' field in users collection", err)
+			if err := collections.ConfigureUserCollection(app); err != nil {
+				return err
 			}
 
 			creators := []func(app core.App) *core.Collection{
-				//collections.CreateUserCollection,
 				collections.CreateCourseCollection,
 				collections.CreateSubscriptionCollection,
 				collections.CreateChapterCollection,
@@ -60,7 +45,6 @@ func init() {
 				"chapters",
 				"subscriptions",
 				"courses",
-				"users",
 			}
 
 			for _, name := range names {
@@ -73,6 +57,7 @@ func init() {
 					return fmt.Errorf("failed to delete collection %q during rollback: %w", name, err)
 				}
 			}
+
 			return nil
 		})
 }

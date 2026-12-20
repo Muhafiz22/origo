@@ -33,8 +33,9 @@ func CreateNoteCollection(app core.App) *core.Collection {
 		},
 
 		&core.FileField{
-			Name:     "note",
-			Required: true,
+			Name:      "note",
+			Protected: true,
+			Required:  true,
 		},
 
 		&core.AutodateField{
