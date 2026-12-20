@@ -5,6 +5,7 @@ primary_region = "sin"
   dockerfile = "Dockerfile"
 
 [env]
+  APP_ENV = "production"
   AUTH_MODE = "password"
   # Same-origin in production; keep in sync with the app name above.
   CORS_ALLOWED_ORIGINS = "https://origo.fly.dev"
