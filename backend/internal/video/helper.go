@@ -2,6 +2,7 @@ package video
 
 import (
 	"backend/internal/apperr"
+	"backend/internal/helper"
 	"database/sql"
 	"errors"
 	"fmt"
@@ -155,14 +156,7 @@ func (s *Service) canAccessVideo(videoRecord *core.Record) error {
 		return err
 	}
 
-	return s.canAccessCourse(courseRecord)
-}
-
-func (s *Service) canAccessCourse(courseRecord *core.Record) error {
-	if courseRecord.GetFloat("price") > 0 {
-		return apperr.ErrForbidden
-	}
-	return nil
+	return helper.CanAccessCourse(courseRecord)
 }
 
 func (s *Service) findVideoProgress(

@@ -100,10 +100,3 @@ func isValidThumbnailFile(header *multipart.FileHeader) error {
 
 	return nil
 }
-
-func (s *Service) canAccessCourse(courseRecord *core.Record) error {
-	if courseRecord.GetFloat("price") > 0 {
-		return apperr.ErrForbidden
-	}
-	return nil
-}

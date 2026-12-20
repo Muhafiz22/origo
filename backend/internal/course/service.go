@@ -2,6 +2,7 @@ package course
 
 import (
 	"backend/internal/apperr"
+	"backend/internal/helper"
 	"github.com/pocketbase/dbx"
 	"github.com/pocketbase/pocketbase/core"
 	"github.com/pocketbase/pocketbase/tools/filesystem"
@@ -172,7 +173,7 @@ func (s *Service) getCourseProgress(userId, courseId string) (*CourseProgressRes
 		return nil, err
 	}
 
-	if err := s.canAccessCourse(courseRecord); err != nil {
+	if err := helper.CanAccessCourse(courseRecord); err != nil {
 		return nil, err
 	}
 
